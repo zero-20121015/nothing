@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Login</title>
+    <style>
+        body {
+            background-color: #000; /* 背景始终为黑色 */
+            color: #00ff41;
+            font-family: sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* 登录界面 */
+        #login-screen { display: block; }
+        
+        /* 整蛊界面 */
+        #prank-screen { 
+            display: none; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box { border: 1px solid #333; padding: 40px; border-radius: 5px; }
+        input { background: none; border: 1px solid #00ff41; color: white; padding: 10px; margin: 20px 0; text-align: center; width: 80%; }
+        button { background: #00ff41; color: black; border: none; padding: 12px 30px; cursor: pointer; font-weight: bold; }
+        
+        /* 结果文字样式 */
+        .scary-text {
+            color: #ff0000; /* 红色字 */
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .clown-icon {
+            font-size: 120px; /* 大号小丑 */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="box">
+            <h2 style="letter-spacing: 2px;">PASSWORD</h2>
+            <input type="password" id="pw" placeholder="••••••">
+            <br>
+            <button onclick="runPrank()">CONFIRM</button>
+        </div>
+    </div>
+
+    <div id="prank-screen">
+        <div class="scary-text">你被骗了！</div>
+        <div class="clown-icon">🤡</div>
+    </div>
+
+    <audio id="music" preload="auto">
+        <source src="https://www.myinstants.com/media/sounds/rick-rolled.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function runPrank() {
+            var input = document.getElementById('pw').value;
+            var music = document.getElementById('music');
+            
+            // 设定你的秘密代码，比如 0007
+            if (input === '0007') {
+                // 播放音乐
+                music.play();
+                
+                // 切换显示内容
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('prank-screen').style.display = 'flex';
+                
+                // 额外的小细节：让手机震动一下（如果浏览器支持）
+                if (window.navigator.vibrate) {
+                    window.navigator.vibrate(200);
+                }
+            } else {
+                alert('ACCESS DENIED. TRY AGAIN.');
+            }
+        }
+    </script>
+</body>
+</html>
